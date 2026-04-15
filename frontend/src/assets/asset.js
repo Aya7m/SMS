@@ -1,28 +1,99 @@
-// 📚 Classes / Grades
+// =======================
+// 🏫 CLASSES
+// =======================
 export const CLASSES = [
-  "Grade 1",
-  "Grade 2",
-  "Grade 3",
-  "Grade 4",
-  "Grade 5",
-  "Grade 6",
-  "Prep 1",
-  "Prep 2",
-  "Secondary 1",
-  "Secondary 2",
+  {
+    id: "c1",
+    name: "Grade 1",
+    sections: ["A", "B"],
+    capacity: 30,
+    teacherId: "t1",
+  },
+  {
+    id: "c2",
+    name: "Grade 2",
+    sections: ["A"],
+    capacity: 25,
+    teacherId: "t2",
+  },
+  {
+    id: "c3",
+    name: "Grade 3",
+    sections: ["A", "B"],
+    capacity: 30,
+    teacherId: "t1",
+  },
 ];
 
-// 👩‍🎓 Students Dummy Data
-export const dummyStudentsData = [
+// =======================
+// 📚 SUBJECTS
+// =======================
+export const SUBJECTS = [
+  { id: "sub1", name: "Math" },
+  { id: "sub2", name: "Science" },
+  { id: "sub3", name: "English" },
+];
+
+// =======================
+// 👩‍🏫 TEACHERS
+// =======================
+export const TEACHERS = [
+  {
+    id: "t1",
+    firstName: "Sara",
+    lastName: "Mohamed",
+    email: "sara@test.com",
+    subjectIds: ["sub1"],
+    phone: "0101234567",
+    salary: 8000,
+    hireDate: "2024-01-01",
+    classIds: ["c1", "c3"],
+    status: "ACTIVE",
+  },
+  {
+    id: "t2",
+    firstName: "Omar",
+    lastName: "Khaled",
+    email: "omar@test.com",
+    subjectIds: ["sub2"],
+    phone: "0109876543",
+    salary: 7500,
+    hireDate: "2023-09-01",
+    classIds: ["c2"],
+    status: "ACTIVE",
+  },
+];
+
+// =======================
+// 👨‍👩‍👧 PARENTS
+// =======================
+export const PARENTS = [
+  {
+    id: "p1",
+    name: "Ali Ahmed",
+    phone: "0100000001",
+  },
+  {
+    id: "p2",
+    name: "Hassan Mahmoud",
+    phone: "0100000002",
+  },
+];
+
+// =======================
+// 👩‍🎓 STUDENTS
+// =======================
+export const STUDENTS = [
   {
     id: "s1",
     firstName: "Ahmed",
     lastName: "Ali",
     age: 9,
-    class: "Grade 3",
+    gender: "MALE",
+    classId: "c3",
     section: "A",
-    parentPhone: "0100000000",
-    attendanceRate: 92,
+    parentId: "p1",
+    address: "Minya",
     status: "ACTIVE",
   },
   {
@@ -30,99 +101,151 @@ export const dummyStudentsData = [
     firstName: "Mona",
     lastName: "Hassan",
     age: 10,
-    class: "Grade 4",
+    gender: "FEMALE",
+    classId: "c1",
     section: "B",
-    parentPhone: "0111111111",
-    attendanceRate: 88,
+    parentId: "p2",
+    address: "Cairo",
     status: "ACTIVE",
   },
 ];
 
-// 👩‍🏫 Teachers Dummy Data
-export const dummyTeachersData = [
-  {
-    id: "t1",
-    firstName: "Sara",
-    lastName: "Mohamed",
-    subject: "Math",
-    phone: "0101234567",
-    salary: 8000,
-    status: "ACTIVE",
-  },
-  {
-    id: "t2",
-    firstName: "Omar",
-    lastName: "Khaled",
-    subject: "Science",
-    phone: "0109876543",
-    salary: 7500,
-    status: "ACTIVE",
-  },
-];
-
-// 📅 Attendance Dummy Data
-export const dummyAttendanceData = [
+// =======================
+// 📅 ATTENDANCE
+// =======================
+export const ATTENDANCE = [
   {
     id: "a1",
     studentId: "s1",
+    classId: "c3",
     date: "2026-04-13",
     status: "PRESENT",
+    markedBy: "t1",
   },
   {
     id: "a2",
     studentId: "s2",
+    classId: "c1",
     date: "2026-04-13",
     status: "ABSENT",
+    markedBy: "t1",
   },
 ];
 
-// 💰 Fees Dummy Data
-export const dummyFeesData = [
+// =======================
+// 📊 GRADES
+// =======================
+export const GRADES = [
   {
+    id: "g1",
     studentId: "s1",
-    totalFees: 5000,
+    subjectId: "sub1",
+    examType: "QUIZ",
+    date: "2026-04-13",
+    score: 18,
+    total: 20,
+    teacherId: "t1",
+  },
+  {
+    id: "g2",
+    studentId: "s2",
+    subjectId: "sub2",
+    examType: "MID",
+    date: "2026-04-14",
+    score: 15,
+    total: 20,
+    teacherId: "t2",
+  },
+];
+
+// =======================
+// 💰 FEES
+// =======================
+export const FEES = [
+  {
+    id: "f1",
+    studentId: "s1",
+    total: 5000,
     paid: 3000,
     remaining: 2000,
+    dueDate: "2026-06-01",
     status: "PARTIAL",
-  },
-  {
-    studentId: "s2",
-    totalFees: 5000,
-    paid: 5000,
-    remaining: 0,
-    status: "PAID",
   },
 ];
 
+// =======================
+// 📆 SCHEDULE
+// =======================
+export const SCHEDULE = [
+  {
+    id: "sch1",
+    classId: "c3",
+    subjectId: "sub1",
+    teacherId: "t1",
+    day: "Sunday",
+    time: "10:00 AM",
+  },
+];
+
+// =======================
+// 📝 LEAVES
+// =======================
+export const LEAVES = [
+  {
+    id: "l1",
+    userId: "s1",
+    userType: "STUDENT",
+    type: "SICK",
+    startDate: "2026-04-10",
+    endDate: "2026-04-12",
+    status: "APPROVED",
+  },
+];
+
+// =======================
+// 🔔 NOTIFICATIONS
+// =======================
+export const NOTIFICATIONS = [
+  {
+    id: "n1",
+    title: "Exam Tomorrow",
+    message: "Math exam for Grade 3",
+    type: "EXAM",
+    target: "CLASS",
+    classId: "c3",
+    date: "2026-04-14",
+  },
+];
+
+// =======================
+// 📊 DASHBOARD
+// =======================
+export const DASHBOARD = {
+  totalStudents: 2,
+  totalTeachers: 2,
+  totalClasses: 3,
+  todayAttendance: 1,
+  pendingFees: 1,
+};
+
+// =======================
+// 📜 ACTIVITY LOGS (🔥 مهم)
+// =======================
+export const ACTIVITY_LOGS = [
+  {
+    id: "log1",
+    action: "ADD_GRADE",
+    userId: "t1",
+    targetId: "s1",
+    message: "Added grade for Ahmed",
+    date: "2026-04-13",
+  },
+];
 
 export const dummyProfileData = {
-  id: "u1",
-  firstName: "Aya",
+  firstName: "Sara",
   lastName: "Mohamed",
-  email: "ayadev@example.com",
-  phone: "01012345678",
-  role: "Teacher", // ADMIN | TEACHER | STUDENT
-
-  image: null,
-
-  // optional based on role
-  teacherInfo: {
-    subject: "Math",
-    classes: ["Grade 3", "Grade 4"],
-  },
-
-  studentInfo: {
-    class: "Grade 3",
-    section: "A",
-    parentPhone: "0100000000",
-  },
-};
-// 📊 Dashboard Summary
-export const dummyAdminDashboardData = {
-    role:"Admin",
-  totalStudents: 120,
-  totalTeachers: 15,
-  totalClasses: 10,
-  todayAttendance: 110,
-  pendingFees: 8,
+  email: "sara@test.com",
+  phone: "0101234567",
+  role: "ADMIN",
 };
