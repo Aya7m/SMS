@@ -11,6 +11,10 @@ import Settings from "./pages/Settings";
 import PrintFees from "./pages/PrintFees";
 import PrintAttendance from "./pages/PrintAttendance";
 import LoginForm from "./components/LoginForm";
+import Teachers from "./pages/Teachers";
+import Student from "./pages/Student";
+import Class from "./pages/Class";
+import Subjects from "./pages/Subjects";
 
 const App = () => {
   return (
@@ -53,6 +57,10 @@ const App = () => {
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/leaves" element={<Leaves />} />
           <Route path="/fees" element={<StudentFees />} />
+           <Route path="/teachers" element={<Teachers />} />
+            <Route path="/students" element={<Student />} />
+             <Route path="/classes" element={<Class />} />
+             <Route path="/subjects" element={<Subjects />} />
           <Route path="/setting" element={<Settings />} />
         </Route>
         <Route path="/print/fees/:id" element={<PrintFees />} />

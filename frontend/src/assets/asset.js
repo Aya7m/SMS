@@ -1,26 +1,99 @@
-// 📚 CLASSES
+// =======================
+// 🏫 CLASSES
+// =======================
 export const CLASSES = [
-  "Grade 1",
-  "Grade 2",
-  "Grade 3",
-  "Grade 4",
-  "Grade 5",
-  "Grade 6",
-  "Prep 1",
-  "Prep 2",
+  {
+    id: "c1",
+    name: "Grade 1",
+    sections: ["A", "B"],
+    capacity: 30,
+    teacherId: "t1",
+  },
+  {
+    id: "c2",
+    name: "Grade 2",
+    sections: ["A"],
+    capacity: 25,
+    teacherId: "t2",
+  },
+  {
+    id: "c3",
+    name: "Grade 3",
+    sections: ["A", "B"],
+    capacity: 30,
+    teacherId: "t1",
+  },
 ];
 
+// =======================
+// 📚 SUBJECTS
+// =======================
+export const SUBJECTS = [
+  { id: "sub1", name: "Math" },
+  { id: "sub2", name: "Science" },
+  { id: "sub3", name: "English" },
+];
+
+// =======================
+// 👩‍🏫 TEACHERS
+// =======================
+export const TEACHERS = [
+  {
+    id: "t1",
+    firstName: "Sara",
+    lastName: "Mohamed",
+    email: "sara@test.com",
+    subjectIds: ["sub1"],
+    phone: "0101234567",
+    salary: 8000,
+    hireDate: "2024-01-01",
+    classIds: ["c1", "c3"],
+    status: "ACTIVE",
+  },
+  {
+    id: "t2",
+    firstName: "Omar",
+    lastName: "Khaled",
+    email: "omar@test.com",
+    subjectIds: ["sub2"],
+    phone: "0109876543",
+    salary: 7500,
+    hireDate: "2023-09-01",
+    classIds: ["c2"],
+    status: "ACTIVE",
+  },
+];
+
+// =======================
+// 👨‍👩‍👧 PARENTS
+// =======================
+export const PARENTS = [
+  {
+    id: "p1",
+    name: "Ali Ahmed",
+    phone: "0100000001",
+  },
+  {
+    id: "p2",
+    name: "Hassan Mahmoud",
+    phone: "0100000002",
+  },
+];
+
+// =======================
 // 👩‍🎓 STUDENTS
-export const dummyStudentsData = [
+// =======================
+export const STUDENTS = [
   {
     id: "s1",
     firstName: "Ahmed",
     lastName: "Ali",
     age: 9,
-    class: "Grade 3",
+    gender: "MALE",
+    classId: "c3",
     section: "A",
-    parentPhone: "0100000001",
-    attendanceRate: 92,
+    parentId: "p1",
+    address: "Minya",
     status: "ACTIVE",
   },
   {
@@ -28,129 +101,96 @@ export const dummyStudentsData = [
     firstName: "Mona",
     lastName: "Hassan",
     age: 10,
-    class: "Grade 4",
+    gender: "FEMALE",
+    classId: "c1",
     section: "B",
-    parentPhone: "0100000002",
-    attendanceRate: 88,
-    status: "ACTIVE",
-  },
-  {
-    id: "s3",
-    firstName: "Youssef",
-    lastName: "Mahmoud",
-    age: 8,
-    class: "Grade 2",
-    section: "A",
-    parentPhone: "0100000003",
-    attendanceRate: 95,
+    parentId: "p2",
+    address: "Cairo",
     status: "ACTIVE",
   },
 ];
 
-// 👩‍🏫 TEACHERS
-export const dummyTeachersData = [
-  {
-    id: "t1",
-    firstName: "Sara",
-    lastName: "Mohamed",
-    subject: "Math",
-    phone: "0101234567",
-    salary: 8000,
-    classes: ["Grade 3", "Grade 4"],
-    status: "ACTIVE",
-  },
-  {
-    id: "t2",
-    firstName: "Omar",
-    lastName: "Khaled",
-    subject: "Science",
-    phone: "0109876543",
-    salary: 7500,
-    classes: ["Grade 2"],
-    status: "ACTIVE",
-  },
-];
-
+// =======================
 // 📅 ATTENDANCE
-export const dummyAttendanceData = [
+// =======================
+export const ATTENDANCE = [
   {
     id: "a1",
     studentId: "s1",
+    classId: "c3",
     date: "2026-04-13",
     status: "PRESENT",
+    markedBy: "t1",
   },
   {
     id: "a2",
     studentId: "s2",
+    classId: "c1",
     date: "2026-04-13",
     status: "ABSENT",
-  },
-  {
-    id: "a3",
-    studentId: "s3",
-    date: "2026-04-13",
-    status: "PRESENT",
+    markedBy: "t1",
   },
 ];
 
-// 📊 GRADES / EXAMS
-export const dummyGradesData = [
+// =======================
+// 📊 GRADES
+// =======================
+export const GRADES = [
   {
     id: "g1",
     studentId: "s1",
-    subject: "Math",
-    week: "Week 1",
+    subjectId: "sub1",
+    examType: "QUIZ",
+    date: "2026-04-13",
     score: 18,
     total: 20,
-    note: "Excellent",
+    teacherId: "t1",
   },
   {
     id: "g2",
     studentId: "s2",
-    subject: "Science",
-    week: "Week 1",
+    subjectId: "sub2",
+    examType: "MID",
+    date: "2026-04-14",
     score: 15,
     total: 20,
-    note: "Good",
-  },
-  {
-    id: "g3",
-    studentId: "s3",
-    subject: "English",
-    week: "Week 1",
-    score: 19,
-    total: 20,
-    note: "Very Good",
+    teacherId: "t2",
   },
 ];
 
+// =======================
 // 💰 FEES
-export const dummyFeesData = [
+// =======================
+export const FEES = [
   {
+    id: "f1",
     studentId: "s1",
-    totalFees: 5000,
+    total: 5000,
     paid: 3000,
     remaining: 2000,
-    status: "PARTIAL",
-  },
-  {
-    studentId: "s2",
-    totalFees: 5000,
-    paid: 5000,
-    remaining: 0,
-    status: "PAID",
-  },
-  {
-    studentId: "s3",
-    totalFees: 4500,
-    paid: 2000,
-    remaining: 2500,
+    dueDate: "2026-06-01",
     status: "PARTIAL",
   },
 ];
 
-// 📅 LEAVES
-export const dummyLeaveData = [
+// =======================
+// 📆 SCHEDULE
+// =======================
+export const SCHEDULE = [
+  {
+    id: "sch1",
+    classId: "c3",
+    subjectId: "sub1",
+    teacherId: "t1",
+    day: "Sunday",
+    time: "10:00 AM",
+  },
+];
+
+// =======================
+// 📝 LEAVES
+// =======================
+export const LEAVES = [
   {
     id: "l1",
     userId: "s1",
@@ -158,93 +198,54 @@ export const dummyLeaveData = [
     type: "SICK",
     startDate: "2026-04-10",
     endDate: "2026-04-12",
-    reason: "Flu",
-    status: "PENDING",
-  },
-  {
-    id: "l2",
-    userId: "t1",
-    userType: "TEACHER",
-    type: "CASUAL",
-    startDate: "2026-04-11",
-    endDate: "2026-04-11",
-    reason: "Personal",
     status: "APPROVED",
   },
 ];
 
-// 📆 SCHEDULE / TIMETABLE
-export const dummyScheduleData = [
-  {
-    id: "sch1",
-    class: "Grade 3",
-    subject: "Math",
-    teacher: "Sara Mohamed",
-    day: "Sunday",
-    time: "10:00 AM",
-  },
-  {
-    id: "sch2",
-    class: "Grade 4",
-    subject: "Science",
-    teacher: "Omar Khaled",
-    day: "Monday",
-    time: "12:00 PM",
-  },
-];
-
+// =======================
 // 🔔 NOTIFICATIONS
-export const dummyNotifications = [
+// =======================
+export const NOTIFICATIONS = [
   {
     id: "n1",
     title: "Exam Tomorrow",
     message: "Math exam for Grade 3",
+    type: "EXAM",
+    target: "CLASS",
+    classId: "c3",
     date: "2026-04-14",
   },
 ];
 
-// 📊 ADMIN DASHBOARD
-export const dummyAdminDashboardData = {
-  totalStudents: 3,
+// =======================
+// 📊 DASHBOARD
+// =======================
+export const DASHBOARD = {
+  totalStudents: 2,
   totalTeachers: 2,
-  totalClasses: 8,
-  todayAttendance: 2,
-  pendingFees: 2,
+  totalClasses: 3,
+  todayAttendance: 1,
+  pendingFees: 1,
 };
 
-// 👩‍🏫 TEACHER DASHBOARD
-export const dummyTeacherDashboardData = {
-  totalClasses: 2,
-  totalStudents: 3,
-  todayAttendanceMarked: 3,
-  pendingLeaves: 1,
-
-  teacher: {
-    firstName: "Sara",
-    lastName: "Mohamed",
-    subject: "Math",
+// =======================
+// 📜 ACTIVITY LOGS (🔥 مهم)
+// =======================
+export const ACTIVITY_LOGS = [
+  {
+    id: "log1",
+    action: "ADD_GRADE",
+    userId: "t1",
+    targetId: "s1",
+    message: "Added grade for Ahmed",
+    date: "2026-04-13",
   },
+];
 
-  upcomingClasses: [
-    {
-      id: "c1",
-      className: "Grade 3",
-      time: "10:00 AM",
-    },
-    {
-      id: "c2",
-      className: "Grade 4",
-      time: "12:00 PM",
-    },
-  ],
-};
-
-// 👤 PROFILE
 export const dummyProfileData = {
-  id: "u1",
-  firstName: "Aya",
+  firstName: "Sara",
   lastName: "Mohamed",
-  email: "aya@example.com",
-  phone: "0100000000",
+  email: "sara@test.com",
+  phone: "0101234567",
   role: "ADMIN",
 };
